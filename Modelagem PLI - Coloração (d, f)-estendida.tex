@@ -1,0 +1,63 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, portuguese, bidi=basic, provide=*]{babel}
+\babelprovide[import, main, onchar=ids fonts]{portuguese}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{hyperref}
+
+\begin{document}
+
+\begin{center}
+    \Large \textbf{Modelagem PLI: Coloração $(d, f)$-estendida} \\
+    \vspace{0.2cm}
+    \large Avaliação de Progresso -- MC859
+\end{center}
+
+\vspace{0.5cm}
+
+A modelagem matemática a seguir descreve o problema de coloração de grafos difusos proposto por Muñoz et al. (2005), utilizando o método \textit{Big-M} para linearizar a função de dissimilaridade $d(C(i), C(j)) = |C(i) - C(j)|$. O objetivo é minimizar o número cromático estendido, respeitando as distâncias mínimas exigidas pelos graus de incompatibilidade $\mu_{ij}$.
+
+\section*{1. Conjuntos e Parâmetros}
+\begin{itemize}
+    \item $V$: Conjunto de nós (vértices) do grafo difuso.
+    \item $f_{ij}$: Distância mínima exigida entre as cores dos nós $i$ e $j$, obtida através da aplicação da função de escala sobre o grau de incompatibilidade difusa, ou seja, $f_{ij} = f(\mu_{ij})$.
+    \item $M$: Constante suficientemente grande (limite superior). Neste problema, assume-se $M = |V|$, pois no pior caso cada nó recebe uma cor distinta sequencial.
+\end{itemize}
+
+\section*{2. Variáveis de Decisão}
+\begin{itemize}
+    \item $c_i \in \{1, 2, \dots, |V|\}$: Variável inteira que representa a cor atribuída ao nó $i$.
+    \item $w \in \mathbb{Z}^+$: Variável inteira que representa a maior cor atribuída no grafo (limite superior dinâmico).
+    \item $y_{ij} \in \{0, 1\}$: Variável binária auxiliar que dita o ordenamento das cores entre dois vértices $i$ e $j$, ativando uma das restrições do valor absoluto. Definida para todo par $(i, j)$ com $i < j$ e $f_{ij} > 0$.
+\end{itemize}
+
+\section*{3. Função Objetivo}
+Minimizar o valor da maior cor utilizada, o que equivale a minimizar o número cromático $(d, f)$-estendido do grafo, denotado por $\chi_{d,f}(\tilde{G})$.
+\begin{equation}
+    \min \quad w
+\end{equation}
+
+\section*{4. Restrições}
+
+\textbf{Limite superior das cores:}
+A cor atribuída a qualquer nó do grafo não pode ultrapassar o valor de $w$.
+\begin{equation}
+    c_i \le w \quad \forall i \in V
+\end{equation}
+
+\vspace{0.3cm}
+\textbf{Dissimilaridade (Linearização do valor absoluto via Big-M):}
+A restrição de dissimilaridade original, $|c_i - c_j| \ge f_{ij}$, impõe que os nós $i$ e $j$ estejam separados por pelo menos $f_{ij}$ unidades de cor. Para evitar a não-linearidade do módulo, dividimos a restrição em dois cenários excludentes, controlados pela variável binária $y_{ij}$. 
+
+Para todo par de nós $i, j \in V$ tal que $i < j$ e $f_{ij} > 0$:
+\begin{align}
+    c_i - c_j &\ge f_{ij} - M(1 - y_{ij}) \\
+    c_j - c_i &\ge f_{ij} - M y_{ij}
+\end{align}
+
+\end{document}

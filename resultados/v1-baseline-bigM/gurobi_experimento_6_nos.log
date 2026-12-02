@@ -1,0 +1,53 @@
+
+Gurobi 13.0.3 (mac64[arm]) logging started Fri Nov  6 14:09:55 2026
+
+Set parameter LogFile to value "gurobi_experimento_6_nos.log"
+Set parameter TimeLimit to value 900
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 25.4.0 25E253)
+
+CPU model: Apple M1 Pro
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  900
+
+Academic license 2882184 - for non-commercial use only - registered to j2___@dac.unicamp.br
+Optimize a model with 32 rows, 43 columns and 90 nonzeros (Min)
+Model fingerprint: 0xf020896b
+Model has 1 linear objective coefficients
+Variable types: 0 continuous, 43 integer (36 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 2e+01]
+  RHS range        [1e+00, 2e+01]
+
+Found heuristic solution: objective 8.0000000
+Presolve removed 0 rows and 23 columns
+Presolve time: 0.00s
+Presolved: 32 rows, 20 columns, 90 nonzeros
+Variable types: 0 continuous, 20 integer (13 binary)
+
+Root relaxation: objective 4.000000e+00, 13 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    4.00000    0    4    8.00000    4.00000  50.0%     -    0s
+H    0     0                       7.0000000    4.00000  42.9%     -    0s
+H    0     0                       6.0000000    4.00000  33.3%     -    0s
+
+Cutting planes:
+  Gomory: 1
+  Cover: 4
+  Implied bound: 1
+  MIR: 2
+  RLT: 1
+
+Explored 1 nodes (25 simplex iterations) in 0.01 seconds (0.00 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 3: 6 7 8 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%

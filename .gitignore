@@ -1,0 +1,20 @@
+# Bytecode / cache
+__pycache__/
+*.pyc
+
+# Ambiente
+.venv/
+venv/
+.DS_Store
+.vscode/
+
+# Licença do Gurobi (nunca deve ser versionada)
+gurobi.lic
+*.lic
+
+# Saídas geradas pelos experimentos na raiz (não arquivadas em um milestone)
+/gurobi_experimento_*.log
+/gurobi_experimento_*.png
+
+# Notas pessoais / feedback do orientador
+feedback.txt
