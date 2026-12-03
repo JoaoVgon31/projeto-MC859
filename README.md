@@ -13,10 +13,20 @@ A modelagem matemática completa está em
   a partir de distribuições de probabilidade (tipos 1, 2 e 3).
 - `forca_bruta.py` — resolve instâncias pequenas por busca exaustiva, usado
   para validar o modelo PLI.
+- `heuristica_gulosa.py` — computa um limite superior por coloração gulosa,
+  usado para apertar os limites de variáveis e Big-M por restrição no PLI.
 - `pli.py` — modelo de PLI (Gurobi) que resolve a coloração (d, f)-estendida.
 - `visualizador.py` — plota o grafo colorido resultante em um `.png`.
 - `experimento.py` — script principal que roda a validação (força bruta vs.
   PLI) e os experimentos computacionais para instâncias maiores.
+
+## Testes
+
+Os testes estão em `tests/` e são executados com:
+
+```bash
+pytest
+```
 
 ## Requisitos
 
