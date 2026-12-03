@@ -1,11 +1,12 @@
 import gurobipy as gp
 from gurobipy import GRB
 
+from heuristica_gulosa import colorir_guloso
+
 
 def resolver_coloracao_df(matriz_f, tempo_limite=900):
     n = len(matriz_f)
-    M = 3 * n
-    limite_cores = 1 + (n - 1) * 3
+    _, limite_cores = colorir_guloso(matriz_f)
 
     modelo = gp.Model("Coloracao_df_MC859")
     modelo.setParam("LogFile", f"gurobi_experimento_{n}_nos.log")
@@ -32,15 +33,19 @@ def resolver_coloracao_df(matriz_f, tempo_limite=900):
         for j in range(i + 1, n):
             f_ij = matriz_f[i][j]
             if f_ij > 0:  # Apenas cria restrições se houver incompatibilidade
+                # M por restrição: menor valor que ainda anula a restrição
+                # relaxada, dado o limite de cores em uso (ver spec).
+                M_ij = f_ij + limite_cores - 1
+
                 # 2. Linearização do Módulo |c_i - c_j| >= f_ij
-                # c_i - c_j >= f_ij - M(1 - y_ij)
+                # c_i - c_j >= f_ij - M_ij * (1 - y_ij)
                 modelo.addConstr(
-                    c[i] - c[j] >= f_ij - M * (1 - y[i, j]), name=f"dist_pos_{i}_{j}"
+                    c[i] - c[j] >= f_ij - M_ij * (1 - y[i, j]), name=f"dist_pos_{i}_{j}"
                 )
 
-                # c_j - c_i >= f_ij - M * y_ij
+                # c_j - c_i >= f_ij - M_ij * y_ij
                 modelo.addConstr(
-                    c[j] - c[i] >= f_ij - M * y[i, j], name=f"dist_neg_{i}_{j}"
+                    c[j] - c[i] >= f_ij - M_ij * y[i, j], name=f"dist_neg_{i}_{j}"
                 )
 
     modelo.optimize()
