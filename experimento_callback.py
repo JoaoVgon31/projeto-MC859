@@ -1,50 +1,85 @@
+import os
+import re
 import time
 
-from forca_bruta import resolver_forca_bruta
 from gerador_instancias import gerar_grafo_fuzzy
-from pli import resolver_coloracao_df
 from pli_callback import resolver_coloracao_df_callback
+
+SEED_BASE = 42
+TIPO_INSTANCIA = 2
+TAMANHOS = [5, 6, 7, 10, 15, 20, 25, 30, 35, 40, 50, 75]
+DIR_SAIDA = "resultados/v3-sem-bigm-callback"
+
+
+def extrair_metricas(caminho_log):
+    with open(caminho_log) as arquivo:
+        conteudo = arquivo.read()
+
+    match_resultado = re.search(
+        r"Best objective ([0-9.eE+-]+), best bound ([0-9.eE+-]+), gap ([0-9.]+)%",
+        conteudo,
+    )
+    match_tempo = re.search(r"in ([0-9.]+) seconds", conteudo)
+    match_cortes = re.search(r"Número de lazy constraints geradas: (\d+)", conteudo)
+
+    return {
+        "objetivo": float(match_resultado.group(1)) if match_resultado else None,
+        "bound": float(match_resultado.group(2)) if match_resultado else None,
+        "gap_pct": float(match_resultado.group(3)) if match_resultado else None,
+        "tempo_s": float(match_tempo.group(1)) if match_tempo else None,
+        "lazy_constraints": int(match_cortes.group(1)) if match_cortes else None,
+    }
 
 
 def executar_experimentos():
-    tipo_instancia = 2
+    os.makedirs(f"{DIR_SAIDA}/logs", exist_ok=True)
 
-    print("=== PARTE 1: VALIDAÇÃO (Instância Pequena) ===")
-    n_val = 5
-    matriz_val = gerar_grafo_fuzzy(n_val, tipo_instancia)
+    linhas_resumo = [
+        "| n | seed | objetivo | gap (%) | tempo (s) | lazy constraints |",
+        "|---|---|---|---|---|---|",
+    ]
 
-    print(f"Resolvendo grafo de {n_val} nós por Força Bruta...")
-    k_fb, cores_fb = resolver_forca_bruta(matriz_val)
-    print(f"Resultado Força Bruta -> K ótimo: {k_fb}, Cores: {cores_fb}")
+    for n in TAMANHOS:
+        seed = SEED_BASE + n
+        matriz = gerar_grafo_fuzzy(n, TIPO_INSTANCIA, seed=seed)
 
-    print(f"\nResolvendo o grafo de {n_val} nós com Gurobi (PLI, Big-M v1)...")
-    cores_bigm_val = resolver_coloracao_df(matriz_val, tempo_limite=900)
-    print(f"Resultado PLI Big-M -> Cores: {cores_bigm_val}")
+        print(f"\n=== n={n} nós (seed={seed}) ===")
+        print("Iniciando Gurobi Callback (v3, limite: 15 min)...")
 
-    print(f"\nResolvendo o grafo de {n_val} nós com Gurobi (PLI, callback v3)...")
-    cores_callback_val = resolver_coloracao_df_callback(matriz_val, tempo_limite=900)
-    print(f"Resultado PLI Callback -> Cores: {cores_callback_val}")
+        nome_log_padrao = f"gurobi_callback_experimento_{n}_nos.log"
+        if os.path.exists(nome_log_padrao):
+            os.remove(nome_log_padrao)
 
-    print("\n" + "=" * 50 + "\n")
+        resolver_coloracao_df_callback(matriz, tempo_limite=900)
 
-    print("=== PARTE 2: COMPARAÇÃO DE PERFORMANCE (Big-M v1 vs Callback v3) ===")
-    tamanhos = [35]
+        nome_log_arquivado = f"{DIR_SAIDA}/logs/{n}_nos_v3.log"
+        os.replace(nome_log_padrao, nome_log_arquivado)
 
-    for n in tamanhos:
-        print(f"\n--- Instância de {n} nós (Tipo {tipo_instancia}) ---")
-        matriz_exp = gerar_grafo_fuzzy(n, tipo_instancia)
+        metricas = extrair_metricas(nome_log_arquivado)
+        print(
+            f"  v3 -> obj={metricas['objetivo']} gap={metricas['gap_pct']}% "
+            f"tempo={metricas['tempo_s']}s cortes={metricas['lazy_constraints']}"
+        )
 
-        print("Iniciando Gurobi Big-M (v1, limite: 15 min)...")
-        cores_bigm = resolver_coloracao_df(matriz_exp, tempo_limite=900)
-        if cores_bigm:
-            print(f"Atribuição final (Big-M): {cores_bigm}")
+        linhas_resumo.append(
+            f"| {n} | {seed} | {metricas['objetivo']} | {metricas['gap_pct']} | "
+            f"{metricas['tempo_s']} | {metricas['lazy_constraints']} |"
+        )
 
-        print("\nIniciando Gurobi Callback (v3, limite: 15 min)...")
-        cores_callback = resolver_coloracao_df_callback(matriz_exp, tempo_limite=900)
-        if cores_callback:
-            print(f"Atribuição final (Callback): {cores_callback}")
+        with open(f"{DIR_SAIDA}/resumo.md", "w") as arquivo_resumo:
+            arquivo_resumo.write(
+                f"# Resultados v3 (sem Big-M, via callback) — "
+                f"seed_base={SEED_BASE}, tipo={TIPO_INSTANCIA}\n\n"
+                "Mesmas seeds de `resultados/seeds.json` (branch v2): "
+                "`seed = seed_base + n`. Comparável com "
+                "`resultados/comparativo-v1-v2/logs/<n>_nos_v1.log` quando as "
+                "branches forem integradas.\n\n"
+            )
+            arquivo_resumo.write("\n".join(linhas_resumo) + "\n")
 
         time.sleep(1)
+
+    print("\nExperimento v3 completo. Resumo em", f"{DIR_SAIDA}/resumo.md")
 
 
 if __name__ == "__main__":
