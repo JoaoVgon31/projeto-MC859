@@ -20,6 +20,10 @@ def encontrar_violacoes(cores, matriz_f):
     return violacoes
 
 
+def janela_proibida(cor_i, f_ij, K):
+    return [b for b in range(1, K + 1) if abs(cor_i - b) < f_ij]
+
+
 def resolver_coloracao_df_callback(matriz_f, tempo_limite=900, k_max=None):
     n = len(matriz_f)
     K = k_max if k_max is not None else 1 + (n - 1) * 3
