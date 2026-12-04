@@ -1,0 +1,57 @@
+
+Gurobi 13.0.3 (mac64[arm]) logging started Thu Dec  3 22:49:25 2026
+
+Set parameter LogFile to value "gurobi_experimento_10_nos.log"
+Set parameter TimeLimit to value 900
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 25.4.0 25E253)
+
+CPU model: Apple M1 Pro
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  900
+
+Academic license 2882184 - for non-commercial use only - registered to j2___@dac.unicamp.br
+Optimize a model with 80 rows, 111 columns and 230 nonzeros (Min)
+Model fingerprint: 0x600da01b
+Model has 1 linear objective coefficients
+Variable types: 0 continuous, 111 integer (100 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 3e+01]
+  RHS range        [1e+00, 3e+01]
+
+Found heuristic solution: objective 14.0000000
+Presolve removed 0 rows and 65 columns
+Presolve time: 0.00s
+Presolved: 80 rows, 46 columns, 230 nonzeros
+Variable types: 0 continuous, 46 integer (35 binary)
+
+Root relaxation: objective 4.000000e+00, 35 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    4.00000    0   13   14.00000    4.00000  71.4%     -    0s
+H    0     0                      10.0000000    4.00000  60.0%     -    0s
+H    0     0                       9.0000000    4.00000  55.6%     -    0s
+     0     0    4.00000    0   38    9.00000    4.00000  55.6%     -    0s
+     0     0    5.00000    0   39    9.00000    5.00000  44.4%     -    0s
+
+Cutting planes:
+  Gomory: 23
+  Cover: 16
+  Implied bound: 1
+  MIR: 35
+  StrongCG: 1
+  Zero half: 1
+  RLT: 18
+
+Explored 1 nodes (152 simplex iterations) in 0.01 seconds (0.00 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 3: 9 10 14 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
