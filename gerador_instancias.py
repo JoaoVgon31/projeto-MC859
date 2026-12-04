@@ -5,6 +5,10 @@ def gerar_grafo_fuzzy(n, tipo, seed=None):
     """
     Gera matriz de distâncias baseada nas probabilidades do artigo.
     Níveis: null=0, low=1, medium=2, high=3.
+
+    Se `seed` for informado, fixa o RNG global do numpy antes de sortear,
+    tornando a instância reprodutível (útil para comparar métodos diferentes
+    na mesma instância).
     """
     if seed is not None:
         np.random.seed(seed)

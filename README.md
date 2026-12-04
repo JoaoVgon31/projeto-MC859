@@ -15,10 +15,21 @@ A modelagem matemática completa está em
   para validar o modelo PLI.
 - `heuristica_gulosa.py` — computa um limite superior por coloração gulosa,
   usado para apertar os limites de variáveis e Big-M por restrição no PLI.
+- `backtracking.py` — algoritmo exato de backtracking (baseado em Brown)
+  descrito em Muñoz et al. (2005), seção 3.3, usado como segundo método
+  exato de referência (mais escalável que `forca_bruta.py`, porém ainda
+  exponencial).
 - `pli.py` — modelo de PLI (Gurobi) que resolve a coloração (d, f)-estendida.
 - `visualizador.py` — plota o grafo colorido resultante em um `.png`.
 - `experimento.py` — script principal que roda a validação (força bruta vs.
   PLI) e os experimentos computacionais para instâncias maiores.
+- `experimento_backtracking.py` — roda `backtracking.py` em instâncias de
+  tamanho crescente (mesma lista de tamanhos usada em
+  `resultados/v1-baseline-bigM/`), com limite de 15 minutos por instância,
+  parando no primeiro tamanho que estourar o limite.
+- `resultados/` — resultados arquivados de rodadas específicas (milestones),
+  versionados no repositório: logs do Gurobi (`v1-baseline-bigM/`) e CSVs de
+  tempo/número cromático por tamanho (`v1-backtracking/`).
 
 ## Testes
 
@@ -75,3 +86,14 @@ Cada execução do PLI grava um log do Gurobi em
 `gurobi_experimento_<n>_nos.log` e, se a plotagem estiver habilitada, uma
 imagem `gurobi_experimento_<n>_nos.png` com o grafo colorido. Esses arquivos
 são saídas reproduzíveis do experimento e não são versionados no repositório.
+
+Para rodar o algoritmo exato de backtracking do artigo (independente da PLI):
+
+```bash
+python experimento_backtracking.py
+```
+
+O script gera uma instância por tamanho com `seed` fixa (reprodutível),
+resolve via `resolver_backtracking` com limite de 15 minutos por instância, e
+para no primeiro tamanho que estourar esse limite. Resultado salvo em
+`resultados/v1-backtracking/resultados_backtracking.csv`.

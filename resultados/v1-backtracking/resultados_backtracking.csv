@@ -1,0 +1,8 @@
+n,tipo,seed,chrnum,tempo_segundos,estourou_tempo
+5,2,47,5,0.0861,False
+6,2,48,6,0.0857,False
+7,2,49,7,0.092,False
+10,2,52,9,0.0945,False
+15,2,57,12,26.9189,False
+20,2,62,14,284.4484,False
+25,2,67,,900.0034,True
