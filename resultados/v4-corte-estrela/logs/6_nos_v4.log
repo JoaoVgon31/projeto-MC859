@@ -1,0 +1,73 @@
+
+Gurobi 13.0.3 (mac64[arm]) logging started Fri Dec  4 08:24:30 2026
+
+Set parameter LogFile to value "gurobi_callback_experimento_6_nos.log"
+Set parameter TimeLimit to value 900
+Set parameter LazyConstraints to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 25.4.0 25E253)
+
+CPU model: Apple M1 Pro
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  900
+LazyConstraints  1
+
+Academic license 2882184 - for non-commercial use only - registered to j2___@dac.unicamp.br
+Optimize a model with 12 rows, 97 columns and 198 nonzeros (Min)
+Model fingerprint: 0x4d383db9
+Model has 1 linear objective coefficients
+Variable types: 0 continuous, 97 integer (96 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 2e+01]
+  RHS range        [1e+00, 1e+00]
+
+Presolve time: 0.00s
+Presolved: 12 rows, 97 columns, 192 nonzeros
+Variable types: 0 continuous, 97 integer (96 binary)
+
+Root relaxation: objective 1.500000e+00, 16 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.50000    0   13          -    1.50000      -     -    0s
+H    0     0                      16.0000000    1.50000  90.6%     -    0s
+H    0     0                      14.0000000    1.50000  89.3%     -    0s
+     0     0    1.50000    0   13   14.00000    1.50000  89.3%     -    0s
+     0     0    2.66667    0   14   14.00000    2.66667  81.0%     -    0s
+     0     0    3.00000    0   13   14.00000    3.00000  78.6%     -    0s
+H    0     0                       7.0000000    3.00000  57.1%     -    0s
+H    0     0                       6.0000000    3.00000  50.0%     -    0s
+     0     0    3.25000    0   17    6.00000    3.25000  45.8%     -    0s
+     0     0    3.50000    0   11    6.00000    3.50000  41.7%     -    0s
+     0     0    3.66667    0   16    6.00000    3.66667  38.9%     -    0s
+     0     0    3.71429    0   17    6.00000    3.71429  38.1%     -    0s
+     0     0    4.00000    0   12    6.00000    4.00000  33.3%     -    0s
+     0     0    4.16667    0   18    6.00000    4.16667  30.6%     -    0s
+     0     0    4.25000    0   16    6.00000    4.25000  29.2%     -    0s
+     0     0    5.00000    0    -    6.00000    5.00000  16.7%     -    0s
+     0     0    5.00000    0   13    6.00000    5.00000  16.7%     -    0s
+     0     0    5.00000    0    6    6.00000    5.00000  16.7%     -    0s
+     0     0    5.00000    0   10    6.00000    5.00000  16.7%     -    0s
+     0     0    5.00000    0    8    6.00000    5.00000  16.7%     -    0s
+
+Cutting planes:
+  Cover: 1
+  Clique: 2
+  MIR: 1
+  Zero half: 1
+
+Explored 1 nodes (150 simplex iterations) in 0.02 seconds (0.00 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 4: 6 7 14 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+User-callback calls 227, time in user-callback 0.00 sec
+Número de lazy constraints geradas: 48
+
