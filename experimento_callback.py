@@ -8,7 +8,7 @@ from pli_callback import resolver_coloracao_df_callback
 SEED_BASE = 42
 TIPO_INSTANCIA = 2
 TAMANHOS = [5, 6, 7, 10, 15, 20, 25, 30, 35, 40]
-DIR_SAIDA = "resultados/v3-sem-bigm-callback"
+DIR_SAIDA = "resultados/v4-corte-estrela"
 
 
 def extrair_metricas(caminho_log):
@@ -44,7 +44,7 @@ def executar_experimentos():
         matriz = gerar_grafo_fuzzy(n, TIPO_INSTANCIA, seed=seed)
 
         print(f"\n=== n={n} nós (seed={seed}) ===")
-        print("Iniciando Gurobi Callback (v3, limite: 15 min)...")
+        print("Iniciando Gurobi Callback (v4, corte estrela, limite: 15 min)...")
 
         nome_log_padrao = f"gurobi_callback_experimento_{n}_nos.log"
         if os.path.exists(nome_log_padrao):
@@ -52,12 +52,12 @@ def executar_experimentos():
 
         resolver_coloracao_df_callback(matriz, tempo_limite=900)
 
-        nome_log_arquivado = f"{DIR_SAIDA}/logs/{n}_nos_v3.log"
+        nome_log_arquivado = f"{DIR_SAIDA}/logs/{n}_nos_v4.log"
         os.replace(nome_log_padrao, nome_log_arquivado)
 
         metricas = extrair_metricas(nome_log_arquivado)
         print(
-            f"  v3 -> obj={metricas['objetivo']} gap={metricas['gap_pct']}% "
+            f"  v4 -> obj={metricas['objetivo']} gap={metricas['gap_pct']}% "
             f"tempo={metricas['tempo_s']}s cortes={metricas['lazy_constraints']}"
         )
 
@@ -68,18 +68,16 @@ def executar_experimentos():
 
         with open(f"{DIR_SAIDA}/resumo.md", "w") as arquivo_resumo:
             arquivo_resumo.write(
-                f"# Resultados v3 (sem Big-M, via callback) — "
+                f"# Resultados v4 (corte estrela) — "
                 f"seed_base={SEED_BASE}, tipo={TIPO_INSTANCIA}\n\n"
-                "Mesmas seeds de `resultados/seeds.json` (branch v2): "
-                "`seed = seed_base + n`. Comparável com "
-                "`resultados/comparativo-v1-v2/logs/<n>_nos_v1.log` quando as "
-                "branches forem integradas.\n\n"
+                "Mesmas seeds e tamanhos de `resultados/v3-sem-bigm-callback/` "
+                "(já na `main`), para comparação direta linha a linha.\n\n"
             )
             arquivo_resumo.write("\n".join(linhas_resumo) + "\n")
 
         time.sleep(1)
 
-    print("\nExperimento v3 completo. Resumo em", f"{DIR_SAIDA}/resumo.md")
+    print("\nExperimento v4 completo. Resumo em", f"{DIR_SAIDA}/resumo.md")
 
 
 if __name__ == "__main__":
