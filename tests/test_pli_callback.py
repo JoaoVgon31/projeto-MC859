@@ -1,4 +1,4 @@
-from pli_callback import decodificar_cor, encontrar_violacoes
+from pli_callback import decodificar_cor, encontrar_violacoes, janela_proibida
 
 
 def test_decodificar_cor_retorna_indice_ativo():
@@ -41,3 +41,19 @@ def test_ignora_pares_sem_incompatibilidade():
     cores = {0: 1, 1: 1}
 
     assert encontrar_violacoes(cores, matriz) == []
+
+
+def test_janela_proibida_janela_central():
+    assert janela_proibida(5, 3, 10) == [3, 4, 5, 6, 7]
+
+
+def test_janela_proibida_cortada_pelo_limite_inferior():
+    assert janela_proibida(1, 3, 10) == [1, 2, 3]
+
+
+def test_janela_proibida_cortada_pelo_limite_superior():
+    assert janela_proibida(10, 3, 10) == [8, 9, 10]
+
+
+def test_janela_proibida_f_ij_zero_retorna_vazio():
+    assert janela_proibida(5, 0, 10) == []
