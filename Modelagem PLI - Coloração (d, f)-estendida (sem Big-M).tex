@@ -66,7 +66,19 @@ Para todo par de nós $i, j \in V$ tal que $i < j$ e $f_{ij} > 0$, e para todo p
 \end{equation}
 
 \vspace{0.3cm}
-\textbf{Geração lazy via callback:}
-Gerar antecipadamente todas as restrições (4) é caro: existem $O(f_{ij} \cdot K)$ pares proibidos por aresta. Em vez disso, o modelo base contém apenas (2) e (3); a restrição (4) para um par específico $(i, a, j, b)$ só é adicionada ao modelo, como \textit{lazy constraint}, no momento em que o solver encontra uma solução inteira candidata em que $x_{i,a} = x_{j,b} = 1$ com $|a - b| < f_{ij}$ — ou seja, somente quando a violação de fato ocorre.
+\textbf{Geração lazy via callback (corte par-a-par):}
+Gerar antecipadamente todas as restrições (4) é caro: existem $O(f_{ij} \cdot K)$ pares proibidos por aresta. Em vez disso, o modelo base contém apenas (2) e (3); a restrição (4) para um par específico $(i, a, j, b)$ só é adicionada ao modelo, como \textit{lazy constraint}, no momento em que o solver encontra uma solução inteira candidata em que $x_{i,a} = x_{j,b} = 1$ com $|a - b| < f_{ij}$ — ou seja, somente quando a violação de fato ocorre. Essa é a versão inicial do corte (v3).
+
+\vspace{0.3cm}
+\textbf{Geração lazy via callback (corte estrela, v4):}
+Em vez de proibir um único par de cores por violação encontrada, a v4 proíbe de uma vez toda a janela de cores conflitantes de um dos nós envolvidos. Dada uma violação com $i$ na cor $a$ e $j$ na cor $b$ (isto é, $x_{i,a} = x_{j,b} = 1$ com $|a-b| < f_{ij}$), define-se a janela proibida para $j$ em relação à cor $a$ de $i$:
+\begin{equation}
+    J(a, f_{ij}) = \{\, b' \in \{1, \dots, K\} : |a - b'| < f_{ij} \,\}
+\end{equation}
+e adiciona-se, como \textit{lazy constraint}, uma única restrição "em estrela" que proíbe $j$ de assumir qualquer cor dessa janela enquanto $i$ estiver na cor $a$:
+\begin{equation}
+    |J(a, f_{ij})| \cdot x_{i,a} + \sum_{b' \in J(a, f_{ij})} x_{j,b'} \le |J(a, f_{ij})|
+\end{equation}
+Essa restrição é logicamente equivalente a aplicar (4) simultaneamente para todo $b' \in J(a, f_{ij})$ (se $x_{i,a}=1$, força $x_{j,b'}=0$ para todo $b'$ na janela), mas corta de uma vez toda a vizinhança de cores conflitantes em vez de uma cor por vez — por isso "corte estrela".
 
 \end{document}

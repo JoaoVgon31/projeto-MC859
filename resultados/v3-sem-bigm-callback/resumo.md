@@ -1,6 +1,6 @@
 # Resultados v3 (sem Big-M, via callback) — seed_base=42, tipo=2
 
-Mesmas seeds de `resultados/seeds.json` (branch v2): `seed = seed_base + n`. Comparável com `resultados/comparativo-v1-v2/logs/<n>_nos_v1.log` quando as branches forem integradas.
+Mesmas seeds de `resultados/seeds.json`: `seed = seed_base + n`. Comparável com `resultados/comparativo-v1-v2/logs/<n>_nos_v1.log`.
 
 | n | seed | objetivo | gap (%) | tempo (s) | lazy constraints |
 |---|---|---|---|---|---|
@@ -28,16 +28,15 @@ no mesmo limite de tempo (900s):
 | 35 | 19.0 / 15.79% | 20.0 / 40.0% | 21.0 / 33.33% |
 | 40 | 23.0 / 47.83% | 22.0 / 45.45% | 32.0 / 59.38% |
 
-(Valores de v1/v2 vêm de `resultados/comparativo-v1-v2/resumo.md` na branch
-`worktree-v2-heuristica-bigm-por-restricao`, que usa a mesma seed fixa
-`seed = 42 + n`. Essa branch ainda não foi mesclada nesta.)
+(Valores de v1/v2 vêm de `resultados/comparativo-v1-v2/resumo.md`, que usa a
+mesma seed fixa `seed = 42 + n`.)
 
 O número de lazy constraints geradas cresce muito mais rápido que `n`
 (77 em n=5, 48132 em n=40), sugerindo que o custo do callback de separação
 é o gargalo, não a formulação em si — contrário à hipótese original de que
 remover o Big-M ajudaria a performance.
 
-**Atenção:** `resultados/v1-baseline-bigM/` (nesta mesma branch) contém
+**Atenção:** `resultados/v1-baseline-bigM/` contém
 execuções **sem seed fixa** de uma etapa anterior — não é comparável a
 estes resultados de v3. A comparação válida com v1/v2 é a tabela acima,
 que usa a mesma seed em todas as três versões.
