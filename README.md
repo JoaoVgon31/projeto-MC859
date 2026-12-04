@@ -47,9 +47,6 @@ A modelagem matemática está em dois documentos:
 - `comparar_v1_v2.py` — roda v1 e v2 nos mesmos tamanhos e seeds fixas
   (`resultados/seeds.json`), carregando o `pli.py` da tag `v1-baseline-bigM`
   via `git show` para comparar lado a lado com a v2 atual.
-- `recheck_n30.py` — reexecuta isoladamente a instância de n=30 (v1 e v2)
-  para confirmar se um resultado anômalo é reproduzível ou artefato de
-  contenção de CPU.
 - `resultados/` — resultados arquivados de cada milestone, versionados no
   repositório: `v1-baseline-bigM/`, `v2-heuristica-bigm-por-restricao/`,
   `v3-sem-bigm-callback/`, `v4-corte-estrela/`, `v1-backtracking/`

@@ -38,4 +38,4 @@ Resultado do recheck: v1=57.44s, v2=340.85s (original: 57.37s, 334.84s) —
 praticamente idêntico, mesmo ótimo (17.0, gap 0% nas duas). Confirma que o
 resultado é reproduzível e não é artefato de contenção: é um comportamento
 real do branch-and-bound do Gurobi reagindo de forma não-monótona à
-reformulação (ver `recheck-n30/v1.log` e `recheck-n30/v2.log`).
+reformulação.
