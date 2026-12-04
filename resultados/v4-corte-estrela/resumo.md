@@ -37,19 +37,34 @@ piorado:
   com gap ligeiramente pior (38.10% vs 33.33%) — o corte mais forte não
   ajudou nesse tamanho específico.
 - **n=40**: ganho grande. A v4 chega bem mais perto de v1/v2 (objetivo 24,
-  contra 32 da v3; gap 37.5%, contra 59.38% da v3) — o corte mais forte
-  reduziu o número de rodadas de separação necessárias.
+  contra 32 da v3; gap 37.5%, contra 59.38% da v3).
 
-O ganho de n=30 vem de uma redução real no número de nós de
-branch-and-bound explorados (ex.: em n=25, que já converge em ambas as
-versões, a v4 explora 41114 nós contra 142513 da v3) — não de uma redução
-no custo do callback de separação em si: os próprios logs mostram apenas
-~3 segundos gastos dentro do callback num limite de 900s, tanto na v3
-quanto na v4, então a hipótese original (de que o custo de separação seria
-o gargalo) não se confirma. Em n=35, a v4 também explora menos nós que a
-v3, mas cada nó custa mais iterações de simplex (o corte agregado deixa o
-LP mais denso), e o bound final fica pior (13 vs 14) — é essa troca,
-não o custo de separação, que explica a ausência de melhora nesse tamanho.
+Os logs arquivados mostram que o tempo gasto dentro do callback de
+separação é pequeno em todos os tamanhos (~3 segundos de 900s, tanto na v3
+quanto na v4) — a hipótese original (de que o custo de separação seria o
+gargalo) não se confirma. A explicação real varia por tamanho:
+
+- Nos tamanhos onde ambas as versões provam o ótimo (até n=25), a v4
+  consistentemente explora menos nós de branch-and-bound (ex.: n=25:
+  41114 nós contra 142513 da v3) — uma comparação válida, já que as duas
+  rodadas terminam.
+- Em n=30, a v3 nunca termina de explorar (bate o limite de tempo com
+  271846 nós parciais); a v4 prova o ótimo explorando 363625 nós — mais
+  nós em termos absolutos, mas processados mais rápido (≈707 nós/s contra
+  ≈302 nós/s da v3) e dentro do tempo. Comparar contagem de nós entre uma
+  execução completa e uma interrompida não sustenta uma afirmação de
+  "menos trabalho"; o que de fato mudou foi terminar a prova de
+  otimalidade antes do limite.
+- Em n=35, a v4 explora menos nós que a v3 (277386 vs 600888), mas gasta
+  muito mais iterações de simplex por nó (LPs mais densos pelo corte
+  agregado), e termina com bound pior (13 vs 14) — por isso não melhora
+  nesse tamanho.
+- Em n=40, o padrão é parecido ao de n=35 (v4 explora menos nós — 385123
+  vs 456268 — com mais iterações por nó), mas aqui o incumbente encontrado
+  é bem melhor. Não temos uma explicação mecanística clara pra essa
+  diferença entre n=35 e n=40 — pode ser efeito específico da instância
+  (onde o corte agregado "acerta" cortes mais úteis para aquele grafo em
+  particular). Fica como questão aberta pra uma v5.
 
 Em resumo: o corte estrela não é uma solução completa (ainda há folga em
 n=35/40 pra chegar no ótimo de v1/v2), mas desloca claramente o ponto onde
