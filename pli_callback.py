@@ -1,3 +1,7 @@
+import gurobipy as gp
+from gurobipy import GRB
+
+
 def decodificar_cor(xvals):
     for idx, val in enumerate(xvals):
         if val > 0.5:
@@ -14,10 +18,6 @@ def encontrar_violacoes(cores, matriz_f):
             if f_ij > 0 and abs(cores[i] - cores[j]) < f_ij:
                 violacoes.append((i, cores[i], j, cores[j]))
     return violacoes
-
-
-import gurobipy as gp
-from gurobipy import GRB
 
 
 def resolver_coloracao_df_callback(matriz_f, tempo_limite=900, k_max=None):
@@ -75,7 +75,7 @@ def resolver_coloracao_df_callback(matriz_f, tempo_limite=900, k_max=None):
         print(f"Melhor Limitante Superior (Solução Viável Encontrada): {modelo.ObjVal}")
         print(f"Melhor Limitante Inferior: {modelo.ObjBound}")
         print(f"Gap de Otimalidade: {modelo.MIPGap * 100:.2f}%")
-        print(f"Número de lazy constraints geradas: {modelo._num_cortes}")
+        modelo.message(f"Número de lazy constraints geradas: {modelo._num_cortes}\n")
 
         cores_finais = {}
         for i in range(n):

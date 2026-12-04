@@ -14,6 +14,7 @@ gurobi.lic
 
 # Saídas geradas pelos experimentos na raiz (não arquivadas em um milestone)
 /gurobi_experimento_*.log
+/gurobi_callback_experimento_*.log
 /gurobi_experimento_*.png
 
 # Notas pessoais / feedback do orientador

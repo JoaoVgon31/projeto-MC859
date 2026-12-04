@@ -1,0 +1,72 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, portuguese, bidi=basic, provide=*]{babel}
+\babelprovide[import, main, onchar=ids fonts]{portuguese}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{hyperref}
+
+\begin{document}
+
+\begin{center}
+    \Large \textbf{Modelagem PLI: Coloração $(d, f)$-estendida (sem Big-M)} \\
+    \vspace{0.2cm}
+    \large Avaliação de Progresso -- MC859
+\end{center}
+
+\vspace{0.5cm}
+
+A modelagem a seguir é uma reformulação da coloração $(d, f)$-estendida de grafos difusos (Muñoz et al., 2005) que elimina a constante arbitrária \textit{Big-M} usada na primeira versão. Em vez de linearizar $|c_i - c_j| \ge f_{ij}$ com uma variável de ordenação $y_{ij}$ e uma constante $M$, cada nó é representado por variáveis binárias de atribuição de cor, e a restrição de dissimilaridade de cada aresta passa a ser uma proibição direta de combinações de cores — sem disjunção e sem $M$. Essas restrições são geradas sob demanda (\textit{lazy constraints}), via \textit{callback} do solver, apenas quando uma solução inteira candidata realmente viola a distância exigida.
+
+\section*{1. Conjuntos e Parâmetros}
+\begin{itemize}
+    \item $V$: Conjunto de nós (vértices) do grafo difuso.
+    \item $f_{ij}$: Distância mínima exigida entre as cores dos nós $i$ e $j$, obtida através da aplicação da função de escala sobre o grau de incompatibilidade difusa, ou seja, $f_{ij} = f(\mu_{ij})$.
+    \item $K$: Limite superior do número de cores (ex.: $K = |V|$ no pior caso, ou um valor mais justo obtido por uma heurística de limitante).
+\end{itemize}
+
+\section*{2. Variáveis de Decisão}
+\begin{itemize}
+    \item $x_{i,k} \in \{0, 1\}$: Variável binária de atribuição, igual a $1$ se o nó $i$ recebe a cor $k$, e $0$ caso contrário. Definida para todo $i \in V$ e $k \in \{1, \dots, K\}$.
+    \item $w \in \mathbb{Z}^+$: Variável inteira que representa a maior cor atribuída no grafo (limite superior dinâmico).
+\end{itemize}
+
+\section*{3. Função Objetivo}
+Minimizar o valor da maior cor utilizada, o que equivale a minimizar o número cromático $(d, f)$-estendido do grafo, denotado por $\chi_{d,f}(\tilde{G})$.
+\begin{equation}
+    \min \quad w
+\end{equation}
+
+\section*{4. Restrições}
+
+\textbf{Atribuição única de cor:}
+Cada nó recebe exatamente uma cor.
+\begin{equation}
+    \sum_{k=1}^{K} x_{i,k} = 1 \quad \forall i \in V
+\end{equation}
+
+\vspace{0.3cm}
+\textbf{Limite superior das cores:}
+A cor atribuída a qualquer nó do grafo não pode ultrapassar o valor de $w$.
+\begin{equation}
+    w \ge \sum_{k=1}^{K} k \cdot x_{i,k} \quad \forall i \in V
+\end{equation}
+
+\vspace{0.3cm}
+\textbf{Dissimilaridade (proibição de pares de cores, sem Big-M):}
+A restrição original $|c_i - c_j| \ge f_{ij}$ equivale a proibir que os nós $i$ e $j$ recebam, simultaneamente, qualquer par de cores $(a, b)$ cuja distância seja menor que $f_{ij}$. Não há disjunção nem constante $M$: a restrição é diretamente linear.
+
+Para todo par de nós $i, j \in V$ tal que $i < j$ e $f_{ij} > 0$, e para todo par de cores $a, b \in \{1, \dots, K\}$ tal que $|a - b| < f_{ij}$:
+\begin{equation}
+    x_{i,a} + x_{j,b} \le 1
+\end{equation}
+
+\vspace{0.3cm}
+\textbf{Geração lazy via callback:}
+Gerar antecipadamente todas as restrições (4) é caro: existem $O(f_{ij} \cdot K)$ pares proibidos por aresta. Em vez disso, o modelo base contém apenas (2) e (3); a restrição (4) para um par específico $(i, a, j, b)$ só é adicionada ao modelo, como \textit{lazy constraint}, no momento em que o solver encontra uma solução inteira candidata em que $x_{i,a} = x_{j,b} = 1$ com $|a - b| < f_{ij}$ — ou seja, somente quando a violação de fato ocorre.
+
+\end{document}
