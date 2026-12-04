@@ -7,7 +7,7 @@ from pli_callback import resolver_coloracao_df_callback
 
 SEED_BASE = 42
 TIPO_INSTANCIA = 2
-TAMANHOS = [5, 6, 7, 10, 15, 20, 25, 30, 35, 40, 50, 75]
+TAMANHOS = [5, 6, 7, 10, 15, 20, 25, 30, 35, 40]
 DIR_SAIDA = "resultados/v3-sem-bigm-callback"
 
 
