@@ -69,7 +69,12 @@ def resolver_coloracao_df_callback(matriz_f, tempo_limite=900, k_max=None):
                 cores[i] = decodificar_cor(xvals)
 
             for i, cor_i, j, cor_j in encontrar_violacoes(cores, model._f):
-                model.cbLazy(model._x[i, cor_i] + model._x[j, cor_j] <= 1)
+                janela = janela_proibida(cor_i, model._f[i][j], model._K)
+                model.cbLazy(
+                    len(janela) * model._x[i, cor_i]
+                    + gp.quicksum(model._x[j, b] for b in janela)
+                    <= len(janela)
+                )
                 model._num_cortes += 1
 
     modelo.optimize(callback)
