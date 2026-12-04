@@ -40,11 +40,16 @@ piorado:
   contra 32 da v3; gap 37.5%, contra 59.38% da v3) — o corte mais forte
   reduziu o número de rodadas de separação necessárias.
 
-O número de cortes gerados também cai de forma consistente em relação à
-v3 nos tamanhos que convergem (ex.: n=25: 5000 cortes estrela vs 14376
-cortes par-a-par da v3; n=30: 11225 vs 22225), confirmando que o corte
-estrela reduz a quantidade de rodadas de separação, como esperado pela
-análise que motivou esta v4.
+O ganho de n=30 vem de uma redução real no número de nós de
+branch-and-bound explorados (ex.: em n=25, que já converge em ambas as
+versões, a v4 explora 41114 nós contra 142513 da v3) — não de uma redução
+no custo do callback de separação em si: os próprios logs mostram apenas
+~3 segundos gastos dentro do callback num limite de 900s, tanto na v3
+quanto na v4, então a hipótese original (de que o custo de separação seria
+o gargalo) não se confirma. Em n=35, a v4 também explora menos nós que a
+v3, mas cada nó custa mais iterações de simplex (o corte agregado deixa o
+LP mais denso), e o bound final fica pior (13 vs 14) — é essa troca,
+não o custo de separação, que explica a ausência de melhora nesse tamanho.
 
 Em resumo: o corte estrela não é uma solução completa (ainda há folga em
 n=35/40 pra chegar no ótimo de v1/v2), mas desloca claramente o ponto onde
