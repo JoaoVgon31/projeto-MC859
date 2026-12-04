@@ -1,0 +1,67 @@
+
+Gurobi 13.0.3 (mac64[arm]) logging started Fri Dec  4 00:07:05 2026
+
+Set parameter LogFile to value "gurobi_callback_experimento_15_nos.log"
+Set parameter TimeLimit to value 900
+Set parameter LazyConstraints to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 25.4.0 25E253)
+
+CPU model: Apple M1 Pro
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  900
+LazyConstraints  1
+
+Academic license 2882184 - for non-commercial use only - registered to j2___@dac.unicamp.br
+Optimize a model with 30 rows, 646 columns and 1305 nonzeros (Min)
+Model fingerprint: 0xec97b6d5
+Model has 1 linear objective coefficients
+Variable types: 0 continuous, 646 integer (645 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 4e+01]
+  RHS range        [1e+00, 1e+00]
+
+Presolve time: 0.00s
+Presolved: 30 rows, 646 columns, 1290 nonzeros
+Variable types: 0 continuous, 646 integer (645 binary)
+
+Root relaxation: objective 1.500000e+00, 31 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    1.50000    0   31          -    1.50000      -     -    0s
+     0     0    1.50000    0   31          -    1.50000      -     -    0s
+     0     0    2.00000    0   43          -    2.00000      -     -    0s
+     0     0    2.00000    0   40          -    2.00000      -     -    0s
+     0     0    2.00000    0   40          -    2.00000      -     -    0s
+     0     0    2.00000    0   37          -    2.00000      -     -    0s
+     0     2    2.00000    0   32          -    2.00000      -     -    0s
+* 4514  2249              41      16.0000000    8.00000  50.0%  14.9    1s
+* 6335  1775              58      14.0000000    8.00000  42.9%  16.0    1s
+* 6466  1430              35      13.0000000    8.00000  38.5%  16.1    1s
+*29495   325              35      12.0000000   11.00000  8.33%  28.4    4s
+
+Cutting planes:
+  Gomory: 2
+  Cover: 10
+  Implied bound: 3
+  Clique: 22
+  MIR: 14
+  Flow cover: 14
+  Inf proof: 2
+  Zero half: 1
+  Relax-and-lift: 3
+
+Explored 30614 nodes (866532 simplex iterations) in 4.79 seconds (9.75 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 4: 12 13 14 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.200000000000e+01, best bound 1.200000000000e+01, gap 0.0000%
+
+User-callback calls 62671, time in user-callback 0.13 sec
